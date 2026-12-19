@@ -1,0 +1,13 @@
+// Subprotocol use: the server delegates the credential check to an identity provider.
+module auth;
+
+global protocol Login<data Cred>(role C, role S) {
+  login(Cred) from C to S;
+  ok() from S to C;
+}
+
+global protocol Delegating(role Client, role Server, role IdP) {
+  req() from Client to Server;
+  do Login<String>(Server, IdP);
+  done() from Server to Client;
+}

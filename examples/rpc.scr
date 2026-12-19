@@ -1,0 +1,17 @@
+// Request/response with a polymorphic payload: the reply carries the same type asked for.
+module rpc;
+
+data <schema> "builtins.int" from "python:builtins" as Int;
+data <schema> "builtins.str" from "python:builtins" as String;
+
+global protocol RPC<sig Body>(role Client, role Server) {
+  rec Loop {
+    req(Body) from Client to Server;
+    choice at Server {
+      resp(Body) from Server to Client;
+      continue Loop;
+    } or {
+      fail(String) from Server to Client;
+    }
+  }
+}

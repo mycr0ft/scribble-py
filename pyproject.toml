@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scribble-py"
+version = "0.1.0"
+description = "Scribble protocol language for multiparty session types, implemented in Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Jon R. Fox" }]
+keywords = ["scribble", "multiparty session types", "protocols", "choreography", "session types"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+  "Topic :: Software Development :: Code Generators",
+  "Typing :: Typed",
+]
+dependencies = ["lark>=1.1.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+scribblec = "scribble.cli:main"
+
+[project.urls]
+Source = "https://github.com/mycr0ft/scribble-py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scribble"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/scribble", "tests", "examples", "README.md", "LICENSE", "NOTICE", "ROADMAP.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/scribble"]
+strict = true
+warn_unused_ignores = true

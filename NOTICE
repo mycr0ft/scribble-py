@@ -1,0 +1,38 @@
+scribble-py
+===========
+
+Copyright 2026 Jon R. Fox
+
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at
+https://mozilla.org/MPL/2.0/.
+
+Relationship to other Scribble implementations
+-----------------------------------------------
+
+The Scribble protocol language was designed by the Scribble team (Kohei Honda, Raymond
+Hu, Rumyana Neykova, Nobuko Yoshida, Alceste Scalas, and others). The reference
+implementation is scribble-java:
+
+    https://github.com/scribble/scribble-java
+    Copyright 2012 Scribble authors
+    Licensed under the Apache License, Version 2.0
+
+scribble-py is an independent reimplementation of that language in Python. The ANTLR
+grammar and the Java sources were read as the behavioural specification of the language
+and of projection. No Java source code is translated or copied here: the parser is a
+Lark grammar written for this project, and the data structures, checks, and projection
+algorithm are Python implementations written against the language description.
+
+Where this implementation reproduces a design decision of the reference (for example,
+that a choice whose subject is another role is merged into a single local choice, or that
+recursion which a role does not take part in is dropped from its projection), that is
+noted in the code so a reader can compare the two.
+
+Not derived from
+-----------------
+
+An earlier Python port, https://github.com/scribble/scribble-python, carries no licence
+file and no per-file licence headers in any commit. No code, test, or protocol file from
+that repository is used here. Where its behaviour and the Java implementation's behaviour
+differ, this project follows the Java implementation.

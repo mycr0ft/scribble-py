@@ -1,0 +1,22 @@
+// A price negotiation: quote, then the buyer accepts or counters, and rounds repeat.
+module negotiation;
+
+data <schema> "builtins.int" from "python:builtins" as Int;
+data <schema> "builtins.str" from "python:builtins" as String;
+
+global protocol Negotiation(role Buyer, role Seller) {
+  rec Round {
+    quote(Int) from Seller to Buyer;
+    choice at Buyer {
+      accept(Int) from Buyer to Seller;
+    } or {
+      counter(Int) from Buyer to Seller;
+      continue Round;
+    }
+  }
+  choice at Seller {
+    done() from Seller to Buyer;
+  } or {
+    sorry() from Seller to Buyer;
+  }
+}

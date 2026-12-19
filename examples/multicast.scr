@@ -1,0 +1,14 @@
+// Multicast, plus a role that stays outside the loop (its projection has no recursion).
+module multicast;
+
+data <schema> "builtins.int" from "python:builtins" as Int;
+data <schema> "builtins.str" from "python:builtins" as String;
+
+global protocol Broadcast(role Src, role One, role Two, role Watcher) {
+  announce(String) from Src to One, Two;
+  rec Loop {
+    tick(Int) from One to Two;
+    continue Loop;
+  }
+  close() from Src to Watcher;
+}

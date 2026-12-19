@@ -1,0 +1,71 @@
+// Grammar for the Scribble protocol language, written from scratch for scribble-py.
+// The language surface follows the Scribble reference implementation (scribble-java,
+// Apache-2.0); no source code was copied. See NOTICE.
+//
+// Keywords are written as literals rather than as prioritised terminals so that the
+// lexer's longest match wins: an identifier such as "done" or "connector" must not be
+// chopped into a keyword plus a tail. Reserved-word enforcement is therefore a check on
+// identifiers, done in parser.py, not a lexer trick.
+
+start: module
+
+module: "module" qname ";" import_decl* nonproto_decl* proto_decl*
+
+import_decl: "import" qname ("as" NAME)? ";"
+
+nonproto_decl: data_decl | sig_decl
+
+data_decl: ("data" | "type") "<" NAME ">" STRING "from" STRING "as" NAME ";"
+sig_decl: "sig" "<" NAME ">" STRING "from" STRING "as" NAME ";"
+
+proto_decl: proto_mods? "global" "protocol" NAME param_decls role_decls gblock ";"?
+
+proto_mods: "aux" "explicit" -> mods_aux_explicit
+          | "aux"            -> mods_aux
+          | "explicit"       -> mods_explicit
+
+param_decls: ("<" (param ("," param)*)? ">")?
+param: ("data" | "type") NAME -> dataparam
+     | "sig" NAME -> sigparam
+
+role_decls: "(" role_decl ("," role_decl)* ")"
+role_decl: "role" NAME
+
+gblock: "{" ginteraction* "}"
+
+ginteraction: msg_transfer | connect | disconnect | wrap | choice | recursion | continue_ | do_
+
+msg_transfer: message "from" NAME "to" NAME ("," NAME)* ";"
+
+message: sig_lit | NAME
+
+sig_lit: NAME "(" payelems? ")" | "(" payelems? ")"
+
+payelems: payelem ("," payelem)*
+payelem: qname ("@" NAME)?
+
+choice: "choice" "at" NAME gblock ("or" gblock)*
+recursion: "rec" NAME gblock
+continue_: "continue" NAME ";"
+
+do_: "do" qname nonrole_args role_args ";"
+nonrole_args: ("<" (arg ("," arg)*)? ">")?
+arg: sig_lit | qname
+role_args: "(" NAME ("," NAME)* ")"
+
+connect: message "connect" NAME "to" NAME ";" | "connect" NAME "to" NAME ";"
+disconnect: "disconnect" NAME "and" NAME ";"
+wrap: "wrap" NAME "to" NAME ";"
+
+qname: NAME ("." NAME)*
+
+NAME: /[A-Za-z_][A-Za-z0-9_]*/
+STRING: /"([^"\\]|\\.)*"/
+
+BLOCK_COMMENT: /\/\*[\s\S]*?\*\//
+LINE_COMMENT: /\/\/[^\n\r]*/
+WS: /[ \t\r\n\f]+/
+
+%ignore WS
+%ignore BLOCK_COMMENT
+%ignore LINE_COMMENT

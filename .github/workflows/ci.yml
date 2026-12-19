@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv pip install --system -e ".[dev]"
+      - run: python -m pytest -q
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - name: CLI smoke test
+        run: |
+          scribblec check examples/*.scr
+          scribblec project --protocol Negotiation --role Seller examples/negotiation.scr
