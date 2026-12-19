@@ -1,4 +1,4 @@
-# scribble-py
+# Scribble protocols, in Python
 
 Scribble is a language for describing **protocols between several parties**. You write
 the protocol once, from the point of view of an outside observer, and a tool tells each
