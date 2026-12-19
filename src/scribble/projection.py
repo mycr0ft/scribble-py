@@ -1,16 +1,75 @@
-"""Projection: global protocol to local protocol.
+r"""Projection: global protocol to local protocol.
 
 ``project(module, protocol, role)`` produces the local protocol a single role has to
-follow, which is the standard Scribble projection. Two behaviours are worth stating
-explicitly, because they are where projection implementations usually differ:
+follow, which is the standard Scribble projection. Write \(\pi_r\) for projection onto a
+role \(r\), \(p \to \vec{q} : m\) for a message transfer, and \(\varepsilon\) for the
+empty sequence. The rules implemented here are
 
-* A choice whose subject is somebody else is merged into a single local choice for the
-  receiving role. Every branch must then start with a receive from the subject (that is
-  the "directed" requirement checked here), otherwise the branch is not observable by
-  that role and the local choice would not be well defined.
-* Recursion whose body projects to nothing for a role is dropped, along with every
-  ``continue`` that refers back to it, so a role that does not take part in a loop does
-  not get a loop in its local protocol.
+\[
+\pi_r\bigl(p \to \vec{q} : m\bigr) =
+\begin{cases}
+m \text{ to each } q \in \vec{q} & r = p \\
+m \text{ from } p & r \in \vec{q} \\
+\varepsilon & \text{otherwise}
+\end{cases}
+\tag{P1}
+\]
+
+for message transfer (a multicast becomes one send per recipient, and exactly one receive
+for each recipient), and
+
+\[
+\pi_r\bigl(\text{choice at } s\ \{B_1\} \dots \{B_n\}\bigr) =
+\begin{cases}
+\varepsilon & \text{if every } \pi_r(B_i) = \varepsilon \\
+\text{choice at } s\ \{\pi_r(B_1)\} \dots \{\pi_r(B_n)\} & \text{otherwise}
+\end{cases}
+\tag{P2}
+\]
+
+for choice, with the requirement that when \(r \ne s\) every non-empty \(\pi_r(B_i)\) begins
+with a receive from \(s\). That requirement is why the merged local choice is well defined:
+if a branch's first observation for \(r\) were not the choice itself, \(r\) could not tell
+which branch it is in. Violating it raises :class:`scribble.errors.ProjectionError` rather
+than producing a protocol whose branches cannot be distinguished.
+
+Recursion uses a probe:
+
+\[
+\pi_r(\text{rec } X\ \{B\}) =
+\begin{cases}
+\text{rec } X\ \{\pi_r(B)\} & \pi_r[\,X \text{ dropped}\,](B) \ne \varepsilon \\
+\varepsilon & \text{otherwise}
+\end{cases}
+\qquad
+\pi_r(\text{continue } X) =
+\begin{cases}
+\varepsilon & X \text{ dropped} \\
+\text{continue } X & \text{otherwise}
+\end{cases}
+\tag{P3}
+\]
+
+The probe is not an optimisation. Projecting the body with \(X\) still in scope keeps the
+``continue`` even when the role does nothing else in the loop, so the body always looks
+non-empty and the loop survives as a loop around nothing. Projecting once with \(X\)
+provisionally dropped answers "does this role do anything in here at all?", which is the
+question the rule is actually asking.
+
+A ``do`` call is kept for the roles it passes and dropped for the rest:
+
+\[
+\pi_r(\text{do } P(\vec{a})) =
+\begin{cases}
+\text{do } P(\vec{a}) & \exists i.\ a_i = r \\
+\varepsilon & \text{otherwise}
+\end{cases}
+\tag{P4}
+\]
+
+``wrap`` and ``disconnect`` project to \(\varepsilon\) for every role: they change which
+connections exist rather than what is sent on them, and modelling that needs a connection
+graph carried through the projection state (see docs/design/deviations.md).
 """
 
 from __future__ import annotations

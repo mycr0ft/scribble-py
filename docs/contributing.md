@@ -67,6 +67,12 @@ Two rules, both learned by breaking them:
   part in it", it also says which test would catch that being false. Prose that cannot state
   what would disprove it is describing a topic, not a claim.
 
+`tests/test_docs.py` enforces the mechanical half of this: every diagnostic quoted in
+[How checks work](internals/checks.md) must still exist in `checks.py`, the rules tagged
+(P1) to (P4) must appear both in the docs page and in the projection module docstring, and
+docstrings that contain LaTeX must be raw strings. If you rename a message, run the tests and
+the failure tells you which page to fix.
+
 ## Commit and pull request style
 
 Imperative subject line, a body that says what changed and why, no co-author trailers. One

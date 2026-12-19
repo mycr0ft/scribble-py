@@ -1,18 +1,36 @@
-"""Name resolution and well-formedness checks.
+r"""Name resolution and well-formedness checks.
 
 ``validate`` returns every diagnostic it finds rather than stopping at the first one, so
 the CLI can report a whole file in one pass. The checks implemented here are the subset
 that projection actually depends on:
 
 * declared-ness of roles, message names and simple payload names;
-* choice shape (subject is declared, at least two branches, every branch starts with an
-  interaction from the subject, labels of those first interactions are distinct);
+* choice shape and determinism;
 * recursion scoping (``continue`` only inside its ``rec``, no duplicate variable in one
   scope);
 * ``do`` arity and role arguments against the referenced protocol.
 
-Checks that the reference implementation performs and this one does not yet are listed
-in ROADMAP.md.
+The choice rules are the ones worth writing down. For a choice at subject \(s\) with
+branches \(B_1 \dots B_n\), where \(\mathrm{head}(B)\) is the first interaction of a
+branch and \(\mathrm{label}\) is the message operator, this module enforces
+
+\[
+n \ge 2, \qquad
+\forall i.\ \mathrm{head}(B_i) = s \to \vec{q_i} : m_i, \qquad
+\mathrm{label}(m_i) \ne \mathrm{label}(m_j) \text{ for } i \ne j .
+\tag{C1}
+\]
+
+The first conjunct rejects a choice that decides nothing; the second rejects a branch in
+which the deciding role is not the one being observed; the third rejects two branches that
+the receiver cannot tell apart. Together they are what projection needs in order to merge
+a choice into a local choice whose branches are distinguishable by their first receive
+(cf. rule (P2) in :mod:`scribble.projection`).
+
+Not checked here, and deliberately: deadlock freedom beyond what projection implies,
+reachability of a branch, payload type well-formedness for qualified names, and
+cross-module resolution. Those are listed in docs/design/deviations.md and ROADMAP.md so a
+reader discovers them by reading rather than by experiment.
 """
 
 from __future__ import annotations

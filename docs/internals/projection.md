@@ -5,7 +5,9 @@ the sequence of sends and receives that a process playing \(r\) must perform?
 
 The implementation is [`projection.py`](https://github.com/mycr0ft/scribble-py/blob/main/src/scribble/projection.py).
 This page states the rules it applies, shows the case that is easy to get wrong, and says
-what would count as a defect.
+what would count as a defect. The same rules, with the same tags, are in that module's
+docstring, so the equation a reader disagrees with sits next to the code that applies it;
+`tests/test_docs.py` fails if either copy loses a rule.
 
 ## The rules, stated
 
