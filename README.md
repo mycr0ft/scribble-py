@@ -4,6 +4,9 @@ Scribble is a protocol description language for multiparty session types: you wr
 global protocol, the tool checks it, and it projects a local protocol per role that says
 exactly which messages that role sends and receives.
 
+**Documentation: <https://mycr0ft.github.io/scribble-py/>** (tutorial, language reference,
+how the checks and projection actually work, and the surrounding research and tools).
+
 This package is a from-scratch Python implementation of the language: parser, name
 resolution, well-formedness checks, and projection. Code generation and session runtime
 are next on the roadmap (see [ROADMAP.md](ROADMAP.md)).
@@ -69,10 +72,24 @@ local protocol Negotiation__Seller(role Seller) {
 MPL-2.0. See [NOTICE](NOTICE) for the relationship to the reference implementation and to
 the earlier unlicensed Python port.
 
+## Documentation
+
+The site is built with MkDocs Material from `docs/`, and published to GitHub Pages on every
+push that touches it:
+
+- [Your first protocol](https://mycr0ft.github.io/scribble-py/getting-started/first-protocol/)
+- [Language reference](https://mycr0ft.github.io/scribble-py/language/reference/)
+- [How checks work](https://mycr0ft.github.io/scribble-py/internals/checks/), with a failing
+  example and the exact message for every check
+- [How projection works](https://mycr0ft.github.io/scribble-py/internals/projection/), rules
+  stated as equations, including the case where the naive implementation is wrong
+- [People and tools around Scribble](https://mycr0ft.github.io/scribble-py/ecosystem/landscape/)
+
 ## Development
 
 ```
-uv venv && uv pip install -e ".[dev]"
+uv venv && uv pip install -e ".[dev,docs]"
 uv run pytest
 uv run ruff check . && uv run ruff format --check . && uv run mypy
+uv run mkdocs build --strict      # or: uv run mkdocs serve
 ```

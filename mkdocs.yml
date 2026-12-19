@@ -1,0 +1,71 @@
+site_name: scribble-py
+site_description: The Scribble protocol language for multiparty session types, implemented in Python
+site_url: https://mycr0ft.github.io/scribble-py/
+repo_url: https://github.com/mycr0ft/scribble-py
+repo_name: mycr0ft/scribble-py
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Install: getting-started/install.md
+      - Your first protocol: getting-started/first-protocol.md
+      - Choices and recursion: getting-started/choices-and-recursion.md
+      - Subprotocols and delegation: getting-started/subprotocols.md
+  - The language:
+      - Reference: language/reference.md
+      - Grammar, line by line: language/grammar.md
+  - How it works:
+      - Pipeline and data model: internals/pipeline.md
+      - How checks work: internals/checks.md
+      - How projection works: internals/projection.md
+  - Ecosystem:
+      - People and tools around Scribble: ecosystem/landscape.md
+      - Reading list: ecosystem/reading-list.md
+      - Why another implementation: ecosystem/history.md
+  - Project:
+      - Deviations from the reference: design/deviations.md
+      - Roadmap: roadmap.md
+      - Contributing: contributing.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

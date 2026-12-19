@@ -41,11 +41,11 @@ class _Checker:
             if proto.name in seen:
                 self._error(f"duplicate protocol name {proto.name}", proto.pos)
             seen.add(proto.name)
-        for alias in [d.name for d in self.module.data_decls] + [
-            s.name for s in self.module.sig_decls
-        ]:
+        aliases = [(d.name, d.pos) for d in self.module.data_decls]
+        aliases += [(s.name, s.pos) for s in self.module.sig_decls]
+        for alias, alias_pos in aliases:
             if alias.startswith(RESERVED_PREFIX):
-                self._error(f"name {alias} uses the reserved {RESERVED_PREFIX} prefix")
+                self._error(f"name {alias} uses the reserved {RESERVED_PREFIX} prefix", alias_pos)
         self._do_cycles()
         for proto in self.module.protocols:
             self._protocol(proto)

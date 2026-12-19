@@ -27,12 +27,14 @@ dependencies = ["lark>=1.1.9"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11"]
+docs = ["mkdocs-material>=9.5"]
 
 [project.scripts]
 scribblec = "scribble.cli:main"
 
 [project.urls]
 Source = "https://github.com/mycr0ft/scribble-py"
+Documentation = "https://mycr0ft.github.io/scribble-py/"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/scribble"]

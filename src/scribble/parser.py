@@ -247,10 +247,10 @@ def _iter_identifiers(module: ast.Module) -> Iterator[tuple[str, ast.Pos | None]
         yield from ((part, imp.pos) for part in imp.module.parts)
         if imp.alias:
             yield (imp.alias, imp.pos)
-    for alias in (d.name for d in module.data_decls):
-        yield (alias, None)
-    for alias_sig in (s.name for s in module.sig_decls):
-        yield (alias_sig, None)
+    for data_decl in module.data_decls:
+        yield (data_decl.name, data_decl.pos)
+    for sig_decl in module.sig_decls:
+        yield (sig_decl.name, sig_decl.pos)
     for proto in module.protocols:
         yield (proto.header.name, proto.header.pos)
         for param in proto.header.params:
