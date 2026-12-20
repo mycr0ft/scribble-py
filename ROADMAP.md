@@ -6,12 +6,15 @@ Ordered by what unblocks the most downstream work.
 
 The intermediate form everything else consumes: states, transitions labelled with
 (send, message) or (receive, message), accepting states, and the recursion variables
-resolved into back edges. Needs:
+resolved into back edges.
 
-- [ ] state numbering with stable, human-readable names (`P__Buyer_1`)
+- [x] state numbering with stable, human-readable names (`P__Buyer_1`, loop heads named
+  after the `rec` variable)
+- [x] accepting-state detection, including loops that only exit through a choice
+- [x] `to_dot` for review, `decisions()` and `nondeterminism()` on the machine
 - [ ] transition labels carrying payload types for code generation
-- [ ] accepting-state detection, including loops that only exit through a choice
-- [ ] `to_dot` for review, and a state-count summary the gate can assert on
+- [ ] `do` calls instantiated rather than kept as one opaque edge
+- [ ] state-count summary asserted in the test suite for every example role
 
 ## 2. Session runtime
 

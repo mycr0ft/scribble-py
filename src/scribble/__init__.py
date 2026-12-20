@@ -36,6 +36,8 @@ from .ast import (
     SigLit,
 )
 from .checks import validate, validate_or_raise
+from .efsm import Efsm, EfsmState, EfsmTransition
+from .efsm import from_module as efsm_for
 from .errors import (
     NameError_,
     ParseError,
@@ -48,6 +50,9 @@ from .parser import parse, parse_file
 from .projection import project, project_all
 
 __all__ = [
+    "Efsm",
+    "EfsmState",
+    "EfsmTransition",
     "GBlock",
     "GChoice",
     "GConnect",
@@ -76,6 +81,7 @@ __all__ = [
     "SigLit",
     "UnsupportedError",
     "WellFormednessError",
+    "efsm_for",
     "parse",
     "parse_file",
     "project",

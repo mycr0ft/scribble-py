@@ -39,6 +39,7 @@ nav:
       - Pipeline and data model: internals/pipeline.md
       - How checks work: internals/checks.md
       - How projection works: internals/projection.md
+      - From protocol to machine: internals/efsm.md
   - Ecosystem:
       - People and tools around Scribble: ecosystem/landscape.md
       - Reading list: ecosystem/reading-list.md

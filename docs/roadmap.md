@@ -11,12 +11,15 @@ Everything downstream wants the same intermediate form: a set of states, transit
 edges.
 
 Why first: a monitor is an EFSM interpreter, code generation is an EFSM walk, and the
-runtime's endpoint is an EFSM with a transport attached. Nothing else can be built honestly
-until this exists.
+runtime's endpoint is an EFSM with a transport attached.
 
-Work items: stable state names (`Negotiation__Buyer_1`), payload types carried on transition
-labels, accepting-state detection including loops that only exit through a choice, and a
-`to_dot` renderer so a reviewer can look at the machine.
+Done: stable state names (`Negotiation__Buyer_4`, loop heads named after their `rec`
+variable), accepting-state detection including loops that only exit through a choice,
+`to_dot` for review, and the two conditions worth reporting on a machine
+(`nondeterminism()`, `decisions()`). See [From protocol to machine](internals/efsm.md).
+
+Remaining: payload types carried on transition labels, `do` calls inlined rather than one
+opaque edge, and a state-count table asserted for every example role.
 
 ## 2. Session runtime
 
